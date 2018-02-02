@@ -3,7 +3,7 @@ A link to a description of the standard ERC223: [ERC223](https://github.com/ethe
 Despite the fact that the author of the standard is Dexaran ( dexaran@ethereumclassic.org), the recommended implementation of which he wrote is different from this standard.
 
 The standard indicates that:
-> IMPORTANT: This function must be named tokenFallback and take parameters add res, int 256,bytes
+> IMPORTANT: This function must be named tokenFallback and take parameters addres, int 256,bytes
 
 But in the recommended implementation has a method to specify a different name for this function.
 
