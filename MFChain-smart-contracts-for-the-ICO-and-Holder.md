@@ -13,6 +13,7 @@ Aims of the contract are:
 3. Count amount of account's spent eth for ICOs.
 4. Refund user's ether in case ICOs haven't reached softcup.
 5. Release Devs and Marketing tokens on a random date.
+6. Create ICO contracts with custom parameters.
 
 # ICO_crowdsale
 It is standard ICO contract with some additional features.
