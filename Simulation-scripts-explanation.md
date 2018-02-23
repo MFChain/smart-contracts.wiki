@@ -132,7 +132,7 @@ So, open the second terminal, enter the `simulation` folder and run the script.
 docker-compose -f privatenet-docker-compose.yml exec eth_net bash
 ```
 
-Now you have console inside the docker container.
+You have console inside the docker container.
 Enter the simulation folder again.
 
 Now you are able to run any simulation script as it was described above.
