@@ -103,3 +103,36 @@ Response
 It means that everything is fine.
 
 In case of wrong balance of any account the script prints out the account address, expected and actual values for a manual check.
+
+# Using scripts with private network
+
+Using testrpc do not provide such abilities as testing transaction including into the real block with delay, managing private keys, and do not show possible errors could be found using a real Ethereum's node and EVM.
+So, to provide such test abilities docker image with running private network was offered.
+It provides that advantages over the Ethereum's Rinkeby test network:
+1. It doesn't need to ask any ETH for testing from Rinkeby miners, that could be long and annoying because we simulate a big number of users buying a lot of ETH. Any number of accounts with ETH could be initialized in genesis block in case of using a private network.
+2. No synchronization time with Rinkeby is needed, that is long and power costly process.
+3. Faster transaction confirmation because of no other users are trying to send transaction in our network.
+
+## Runing simulation scripts with private network
+
+First, it is needed to start private network with docker.
+Enter the `simulation` folder and run the script.
+```
+cd simulation
+docker-compose -f privatenet-docker-compose.yml up
+```
+
+The script builds docker image with Ethereum's private network and runs it.
+It also starts mining.
+Be ready for it. Also, the first block could be found with some big delay about several minutes.
+
+Running simulation scripts for the private network should be done from the inside the docker container.
+So, open the second terminal, enter the `simulation` folder and run the script.
+```
+docker-compose -f privatenet-docker-compose.yml exec eth_net bash
+```
+
+Now you have console inside the docker container.
+Enter the simulation folder again.
+
+Now you are able to run any simulation script as it was described above.
