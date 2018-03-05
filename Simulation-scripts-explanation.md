@@ -22,17 +22,25 @@ Enter simulation folder and run simple command.
 
 The script deploys [smart-contracts](https://github.com/MFChain/smart-contracts/wiki/MFChain-smart-contracts-for-the-ICO-and-Holder) to the testrpc with single command.
 
-`python deploy_contracts.py`
+`python3 deploy_contracts.py`
 
 After that, it shows contract addresses and gas was spent for each contract deploying.
 ```
-Holder contract address: 0xd605D5EC1A7413ad209ef6CdCC694b7F5c4ebfC3
- Holder contract gas spent: 1117885
-Controller contract address: 0x9E2462a445E9717c8F46610426F8919086831Bdf
- Controller contract gas spent: 3559476
-Token contract address: 0x00ab8f9f865390e56ca94b62ca699747a19cf7a6
+Holder contract address: 0x0F97060910263dbc6A5f3E5a184562398E5C43de
+ Holder contract gas spent: 1135634
+Controller contract address: 0x0cB042E8DbA426645c4e20F7Cd77Ae17DE2B2853
+ Controller contract gas spent: 3855690
+Token Holder address: 0xd6532e27008912A1f89EFB77949f311A202a3716
+ Token Holder contract gas spent: 1118933
+Token contract address: 0x50069f3F18Aa1A21a45fB20BD1E60c38695Ad2f2
 ```
 Moreover, it saves contracts addresses to the `deploy_info.csv` file. It is used in others script.
+
+Also, the command has several options:
+* `-a` - takes an input of format: "\<address1\>,\<address2\>..". The accounts will be used as owners of multisig contracts: Holder and TokenHolder. Default: 1-3 accounts of the provider.
+* `-r` - number of required sigs to make a command in multisig contracts. Default: 1.
+* `-e` - escrow address that is used after ICO's finished to send 50% amount of earned ETH. Default: the 1st account of a provider.
+* `-p` - escrow address for Private offer ICO. Default: the 1st account of a provider.
 
 ## Start ICO stage script
 
@@ -45,13 +53,13 @@ The script was created to go from one to another stage.
 
 The simplest command could be run using the script is:
 
-`python start_ico_stage.py -d 120 -t private_offer`
+`python3 start_ico_stage.py -d 120 -t private_offer`
 
 However, it takes much more arguments:
 * `-a` - ICO controller address. Optional. By default takes the address from `deploy_info.csv`.
 * `-t` - ICO stage. What stage ICO to start. There are 3 options: private_offer, presale, crowdsale.
 * `-s` - ICO start date in Unix time. Optional. Default: now + 5 seconds.
-* `-d` - ICO duration in seconds. 
+* `-d` - End date in Unix time. 
 * `-p` - http web3 provider. Optional. Default: http://127.0.0.1:8545
 * `-r` - ICO exchange rate ETH to Token
 
@@ -63,13 +71,15 @@ Gas used: 700180
 ```
 Script additionaly writes a raw to `deploy_info.csv` file with an ICO stage and address.
 
+If the start date of the script be less then the actual time of block, where the transaction is listed, confirmed, the error will occur. 
+
 ## User simulation
 
 The script sends ETH to currently active ICO stage. It takes the stage's address from the `deploy_info.csv` file.
 
 Running command looks like this:
 
-`python run_user_simulation.py`
+`python3 run_user_simulation.py`
 
 The console response shows a stage's name and address, stage's start date, current time, stage's end time, and wallet escrow address ETH founds go to. Then there is transactions's information written.
 
@@ -94,7 +104,7 @@ The script checks actual token accounts balances to be equal expected ones. It c
 
 Run validation script.
 
-`python validate_balances.py`
+`python3 validate_balances.py`
 
 Response
 
@@ -103,6 +113,21 @@ Response
 It means that everything is fine.
 
 In case of wrong balance of any account the script prints out the account address, expected and actual values for a manual check.
+
+## Manage script
+
+To allow some manual functions there is manage.py script.
+
+Script could be run as follows:
+```
+manage.py [-h] [--address ADDRESS] {balance,whitelist,stage_info,finish}
+```
+Where in figure brackets are possible commands. And 'address' is optional flag for some commands.
+
+* `balance` - accepts address and returns its balance in MFX tokens.
+* `whitelist` - accepts address and add it to the controller's whitelist.
+* `stage_info` - returns info about ICO's stages.
+* `finish` - finishes ICO's, releases some founds, and burn unused tokes.
 
 # Using scripts with private network
 
