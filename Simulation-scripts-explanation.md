@@ -40,7 +40,6 @@ Also, the command has several options:
 * `-a` - takes an input of format: "\<address1\>,\<address2\>..". The accounts will be used as owners of multisig contracts: Holder and TokenHolder. Default: 1-3 accounts of the provider.
 * `-r` - number of required sigs to make a command in multisig contracts. Default: 1.
 * `-e` - escrow address that is used after ICO's finished to send 50% amount of earned ETH. Default: the 1st account of a provider.
-* `-p` - escrow address for Private offer ICO. Default: the 1st account of a provider.
 
 ## Start ICO stage script
 
@@ -61,7 +60,6 @@ However, it takes much more arguments:
 * `-s` - ICO start date in Unix time. Optional. Default: now + 5 seconds.
 * `-d` - End date in Unix time. 
 * `-p` - http web3 provider. Optional. Default: http://127.0.0.1:8545
-* `-r` - ICO exchange rate ETH to Token
 
 The response of the script shows an address of the newly created ICO part and used gas.
 Respose
