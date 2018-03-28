@@ -118,14 +118,21 @@ To allow some manual functions there is manage.py script.
 
 Script could be run as follows:
 ```
-manage.py [-h] [--address ADDRESS] {balance,whitelist,stage_info,finish}
+manage.py [-h] [--address ADDRESS] [--endtime ENDTIME][--amount AMOUNT]
+                 {balance,whitelist,stage_info,finish,airdrop,increase_po_endtime,add_dev_reward}
+
 ```
 Where in figure brackets are possible commands. And 'address' is optional flag for some commands.
 
-* `balance` - accepts address and returns its balance in MFX tokens.
-* `whitelist` - accepts address and add it to the controller's whitelist.
+* `balance` - accepts `address` and returns its balance in MFX tokens.
+* `whitelist` - accepts `address` and add it to the controller's whitelist.
 * `stage_info` - returns info about ICO's stages.
 * `finish` - finishes ICO's, releases some founds, and burn unused tokes.
+* `airdrop` - accepts `address` and adds it to airdrop
+* `increase_po_endtime` - accepts `address` and `endtime` and sets private offer's `endtime` to new value.
+* `add_dev_reward` - accepts `address` and `amount`, adds dev reward to account with exact amount.
+
+
 
 # Using scripts with private network
 
