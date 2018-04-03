@@ -79,7 +79,7 @@ Running command looks like this:
 
 `python3 run_user_simulation.py`
 
-The console response shows a stage's name and address, stage's start date, current time, stage's end time, and wallet escrow address ETH founds go to. Then there is transactions's information written.
+The console response shows a stage's name and address, stage's start date, current time, stage's end time, and wallet escrow address ETH funds go to. Then there is transactions's information written.
 
 Response looks like this:
 ```
@@ -127,7 +127,7 @@ Where in figure brackets are possible commands. And 'address' is optional flag f
 * `balance` - accepts `address` and returns its balance in MFX tokens.
 * `whitelist` - accepts `address` and add it to the controller's whitelist.
 * `stage_info` - returns info about ICO's stages.
-* `finish` - finishes ICO's, releases some founds, and burn unused tokes.
+* `finish` - finishes ICO's, releases some funds, and burn unused tokes.
 * `airdrop` - accepts `address` and adds it to airdrop
 * `increase_po_endtime` - accepts `address` and `endtime` and sets private offer's `endtime` to new value.
 * `add_dev_reward` - accepts `address` and `amount`, adds dev reward to account with exact amount.
