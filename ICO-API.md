@@ -98,3 +98,22 @@ csvfile.csv - file in csv format with one column. In all rows must be one addres
   "success": true
 }
 ```
+
+**POST /api/v1/to_checksum_addr/**
+
+### request
+
+params:
+```json
+{
+  "address": "0x2D0F8cF3903A1B748107B2C04dbC1a824f3A0138"
+}
+```
+
+### response
+
+```json
+{
+  "address": "0x2D0F8cF3903A1B748107B2C04dbC1a824f3A0138"
+}
+```
