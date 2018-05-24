@@ -110,10 +110,18 @@ params:
 }
 ```
 
-### response
+### response - success
 
 ```json
 {
   "address": "0x2D0F8cF3903A1B748107B2C04dbC1a824f3A0138"
+}
+```
+
+### response - fail
+
+```json
+{
+  "error": "It is not an address"
 }
 ```
